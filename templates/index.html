@@ -1,0 +1,30 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}Inicio - Mi Empresa{% endblock %}
+
+{% block encabezado %}
+Bienvenido a Mi Empresa
+{% endblock %}
+
+{% block contenido %}
+
+<div class="jumbotron">
+    <h1 class="display-4">¡Bienvenido!</h1>
+
+    <p class="lead">
+        Esta es nuestra aplicación web desarrollada con Flask y PostgreSQL.
+    </p>
+
+    <hr class="my-4">
+
+    <p>
+        Aquí podrás consultar y administrar los productos de nuestra empresa.
+    </p>
+
+    <a class="btn btn-primary" href="/productos">
+        Ver productos
+    </a>
+</div>
+
+{% endblock %}

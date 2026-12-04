@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block titulo %}Error de conexión - Mi Empresa{% endblock %}
+
+{% block encabezado %}
+Error de conexión
+{% endblock %}
+
+{% block contenido %}
+
+<div class="alert alert-danger">
+    <h4 class="alert-heading">¡Ocurrió un problema!</h4>
+
+    <p>
+        No fue posible conectar con la base de datos.
+    </p>
+
+    <p>
+        Por favor, intenta nuevamente más tarde.
+    </p>
+</div>
+
+<a href="/" class="btn btn-primary">Regresar al inicio</a>
+
+{% endblock %}
