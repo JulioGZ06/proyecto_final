@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block titulo %}Inicio - Mi Empresa{% endblock %}
+
+{% block encabezado %}
+Página principal
+{% endblock %}
+
+{% block contenido %}
+
+<div class="card">
+    <div class="card-body">
+
+        <h4>¡Bienvenido {{ session['nombre'] }}!</h4>
+
+        <p>Has iniciado sesión correctamente.</p>
+
+        <a href="{{ url_for('productos') }}" class="btn btn-primary">
+            Ver productos
+        </a>
+
+        <a href="{{ url_for('logout') }}" class="btn btn-danger">
+            Cerrar sesión
+        </a>
+
+    </div>
+</div>
+
+{% endblock %}

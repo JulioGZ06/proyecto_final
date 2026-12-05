@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 
 {% block titulo %}Productos - Mi Empresa{% endblock %}
@@ -10,16 +11,45 @@ Nuestros Productos
 
 <div class="card">
     <div class="card-body">
-        <h5 class="card-title">Administración de productos</h5>
 
-        <p class="card-text">
-            En esta sección podrás consultar y administrar
-            los productos registrados en nuestra empresa.
-        </p>
+        <h5 class="card-title">Listado de productos</h5>
 
-        <p>
-            Próximamente podrás agregar, modificar y eliminar productos.
-        </p>
+        {% if productos %}
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-striped">
+
+                <thead class="thead-dark">
+                    <tr>
+                        {% for columna in productos[0].keys() %}
+                            <th>{{ columna }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for producto in productos %}
+                    <tr>
+                        {% for valor in producto.values() %}
+                            <td>{{ valor }}</td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+            <div class="alert alert-info">
+                No hay productos registrados.
+            </div>
+
+        {% endif %}
+
     </div>
 </div>
 
