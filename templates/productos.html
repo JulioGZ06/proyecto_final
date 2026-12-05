@@ -1,56 +1,83 @@
-
 {% extends "base.html" %}
 
 {% block titulo %}Productos - Mi Empresa{% endblock %}
 
-{% block encabezado %}
-Nuestros Productos
-{% endblock %}
+{% block encabezado %}Nuestros Productos{% endblock %}
 
 {% block contenido %}
-
-<div class="card">
+<div class="card shadow-sm">
     <div class="card-body">
 
-        <h5 class="card-title">Listado de productos</h5>
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+            <h5 class="card-title mb-2 mb-md-0">Listado de productos</h5>
+
+            <div class="d-flex flex-wrap align-items-center">
+                <!-- Buscador por clave -->
+                <form method="GET" action="{{ url_for('productos') }}" class="form-inline mr-2 mb-2 mb-sm-0">
+                    <div class="input-group input-group-sm">
+                        <input type="text"
+                               name="clave"
+                               maxlength="6"
+                               class="form-control"
+                               placeholder="Buscar clave..."
+                               value="{{ clave_buscada or '' }}">
+                        <div class="input-group-append">
+                            <button class="btn btn-outline-primary" type="submit">Buscar</button>
+                            {% if clave_buscada %}
+                                <a href="{{ url_for('productos') }}" class="btn btn-outline-secondary">Limpiar</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </form>
+
+                <a href="{{ url_for('nuevo_producto') }}" class="btn btn-success btn-sm">
+                    Nuevo producto
+                </a>
+            </div>
+        </div>
 
         {% if productos %}
-
         <div class="table-responsive">
-
-            <table class="table table-bordered table-striped">
-
+            <table class="table table-bordered table-striped table-hover">
                 <thead class="thead-dark">
                     <tr>
-                        {% for columna in productos[0].keys() %}
-                            <th>{{ columna }}</th>
-                        {% endfor %}
+                        <th>Clave</th>
+                        <th>Descripción</th>
+                        <th>Unidad</th>
+                        <th>Precio</th>
+                        <th>Existencia</th>
+                        <th class="text-center">Acciones</th>
                     </tr>
                 </thead>
-
                 <tbody>
                     {% for producto in productos %}
                     <tr>
-                        {% for valor in producto.values() %}
-                            <td>{{ valor }}</td>
-                        {% endfor %}
+                        <td>{{ producto.clave }}</td>
+                        <td>{{ producto.descripcion }}</td>
+                        <td>{{ producto.unidad }}</td>
+                        <td>
+                            {% if producto.precio is number %}
+                                ${{ "%.2f"|format(producto.precio) }}
+                            {% else %}
+                                {{ producto.precio }}
+                            {% endif %}
+                        </td>
+                        <td>{{ producto.existencia }}</td>
+                        <td class="text-center">
+                            <button type="button" class="btn btn-warning btn-sm" disabled>Editar</button>
+                            <button type="button" class="btn btn-danger btn-sm" disabled>Eliminar</button>
+                        </td>
                     </tr>
                     {% endfor %}
                 </tbody>
-
             </table>
-
         </div>
-
         {% else %}
-
-            <div class="alert alert-info">
-                No hay productos registrados.
-            </div>
-
+        <div class="alert alert-info mb-0">
+            No se encontraron productos registrados.
+        </div>
         {% endif %}
 
     </div>
 </div>
-
 {% endblock %}

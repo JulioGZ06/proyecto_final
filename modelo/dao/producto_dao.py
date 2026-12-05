@@ -1,8 +1,17 @@
-
 from modelo.conexion.conexion import ConexionBD
 
 
 class ProductoDAO:
+
+    def _limpiar_producto(self, fila):
+        if not fila:
+            return None
+        producto = dict(fila)
+        if "clave" in producto and producto["clave"]:
+            producto["clave"] = producto["clave"].strip()
+        if "unidad" in producto and producto["unidad"]:
+            producto["unidad"] = producto["unidad"].strip()
+        return producto
 
     def consultar_productos(self):
         conexion_bd = ConexionBD()
@@ -17,9 +26,9 @@ class ProductoDAO:
                 cursor.execute(
                     "SELECT * FROM inventarios.fn_consultar_productos()"
                 )
-                productos = cursor.fetchall()
+                filas = cursor.fetchall()
 
-            return productos
+            return [self._limpiar_producto(f) for f in filas]
 
         except Exception as e:
             print("Error al consultar productos:", e)
@@ -39,12 +48,12 @@ class ProductoDAO:
 
             with conexion.cursor() as cursor:
                 cursor.execute(
-                    "SELECT * FROM inventarios.fn_buscar_producto(%s)",
-                    (clave,)
+                    "SELECT * FROM inventarios.fn_buscar_producto(%s::CHAR(6))",
+                    (clave.strip(),)
                 )
-                producto = cursor.fetchone()
+                fila = cursor.fetchone()
 
-            return producto
+            return self._limpiar_producto(fila)
 
         except Exception as e:
             print("Error al buscar producto:", e)
@@ -58,9 +67,10 @@ class ProductoDAO:
 
         try:
             if not conexion_bd.conectar():
-                return False
+                return False, "No se pudo conectar a la base de datos."
 
             conexion = conexion_bd.obtener_conexion()
+            conexion_bd.limpiar_avisos()
 
             with conexion.cursor() as cursor:
                 cursor.execute(
@@ -77,12 +87,15 @@ class ProductoDAO:
                 )
 
             conexion_bd.confirmar()
-            return True
+            aviso = conexion_bd.obtener_avisos() or "Producto registrado correctamente."
+            return True, aviso
 
         except Exception as e:
             print("Error al insertar producto:", e)
             conexion_bd.cancelar()
-            return False
+            # Extrae el mensaje principal de PostgreSQL si existe
+            mensaje_error = getattr(getattr(e, "diag", None), "message_primary", None) or str(e)
+            return False, f"Error al insertar producto: {mensaje_error}"
 
         finally:
             conexion_bd.desconectar()
@@ -92,9 +105,10 @@ class ProductoDAO:
 
         try:
             if not conexion_bd.conectar():
-                return False
+                return False, "No se pudo conectar a la base de datos."
 
             conexion = conexion_bd.obtener_conexion()
+            conexion_bd.limpiar_avisos()
 
             with conexion.cursor() as cursor:
                 cursor.execute(
@@ -111,12 +125,14 @@ class ProductoDAO:
                 )
 
             conexion_bd.confirmar()
-            return True
+            aviso = conexion_bd.obtener_avisos() or "Producto modificado correctamente."
+            return True, aviso
 
         except Exception as e:
             print("Error al modificar producto:", e)
             conexion_bd.cancelar()
-            return False
+            mensaje_error = getattr(getattr(e, "diag", None), "message_primary", None) or str(e)
+            return False, f"Error al modificar producto: {mensaje_error}"
 
         finally:
             conexion_bd.desconectar()
@@ -126,25 +142,28 @@ class ProductoDAO:
 
         try:
             if not conexion_bd.conectar():
-                return False
+                return False, "No se pudo conectar a la base de datos."
 
             conexion = conexion_bd.obtener_conexion()
+            conexion_bd.limpiar_avisos()
 
             with conexion.cursor() as cursor:
                 cursor.execute(
                     """
                     CALL inventarios.sp_eliminar_producto(%s::CHAR(6))
                     """,
-                    (clave,)
+                    (clave.strip(),)
                 )
 
             conexion_bd.confirmar()
-            return True
+            aviso = conexion_bd.obtener_avisos() or "Producto eliminado correctamente."
+            return True, aviso
 
         except Exception as e:
             print("Error al eliminar producto:", e)
             conexion_bd.cancelar()
-            return False
+            mensaje_error = getattr(getattr(e, "diag", None), "message_primary", None) or str(e)
+            return False, f"Error al eliminar producto: {mensaje_error}"
 
         finally:
             conexion_bd.desconectar()
