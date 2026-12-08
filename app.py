@@ -157,6 +157,91 @@ def nuevo_producto():
     return render_template("producto_form.html", titulo="Nuevo Producto", modo_edicion=False)
 
 
+@app.route("/productos/editar/<clave>", methods=["GET", "POST"])
+@login_required
+def editar_producto(clave):
+    clave_limpia = clave.strip().upper()
+    producto_actual = producto_dao.buscar_producto(clave_limpia)
+
+    if not producto_actual:
+        flash(f"El producto con clave '{clave_limpia}' no existe.", "danger")
+        return redirect(url_for("productos"))
+
+    if request.method == "POST":
+        descripcion = request.form.get("descripcion", "").strip()
+        unidad = request.form.get("unidad", "").strip().upper()
+        precio_str = request.form.get("precio", "").strip()
+        existencia_str = request.form.get("existencia", "").strip()
+
+        valido, error, precio, existencia = validar_datos_producto(
+            clave_limpia, descripcion, unidad, precio_str, existencia_str, validar_clave=False
+        )
+
+        if not valido:
+            flash(error, "danger")
+            datos_previos = {
+                "clave": clave_limpia,
+                "descripcion": descripcion,
+                "unidad": unidad,
+                "precio": precio_str,
+                "existencia": existencia_str
+            }
+            return render_template(
+                "producto_form.html",
+                titulo="Editar Producto",
+                producto=datos_previos,
+                modo_edicion=True
+            )
+
+        exito, mensaje = producto_dao.modificar_producto(
+            clave_limpia, descripcion, unidad, precio, existencia
+        )
+
+        if exito:
+            flash(mensaje, "success")
+            return redirect(url_for("productos"))
+        else:
+            flash(mensaje, "danger")
+            datos_previos = {
+                "clave": clave_limpia,
+                "descripcion": descripcion,
+                "unidad": unidad,
+                "precio": precio_str,
+                "existencia": existencia_str
+            }
+            return render_template(
+                "producto_form.html",
+                titulo="Editar Producto",
+                producto=datos_previos,
+                modo_edicion=True
+            )
+
+    precio_valor = producto_actual.get("precio")
+    if isinstance(precio_valor, str):
+        producto_actual["precio"] = precio_valor.replace("$", "").replace(",", "").strip()
+
+    return render_template(
+        "producto_form.html",
+        titulo="Editar Producto",
+        producto=producto_actual,
+        modo_edicion=True
+    )
+
+
+@app.route("/productos/eliminar/<clave>", methods=["POST"])
+@login_required
+def eliminar_producto(clave):
+    clave_limpia = clave.strip().upper()
+    exito, mensaje = producto_dao.eliminar_producto(clave_limpia)
+
+    if exito:
+        flash(mensaje, "success")
+    else:
+        flash(mensaje, "danger")
+
+    return redirect(url_for("productos"))
+
+
 @app.route("/logout")
 def logout():
     session.clear()
