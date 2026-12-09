@@ -8,7 +8,11 @@ from modelo.dao.producto_dao import ProductoDAO
 load_dotenv()
 
 app = Flask(__name__)
-app.secret_key = os.environ.get("SECRET_KEY", "clave_secreta_proyecto")
+
+secret_key = os.environ.get("SECRET_KEY")
+if not secret_key:
+    raise RuntimeError("Falta configurar SECRET_KEY en el archivo .env")
+app.secret_key = secret_key
 
 usuario_dao = UsuarioDAO()
 producto_dao = ProductoDAO()
@@ -93,6 +97,10 @@ def productos():
         lista_productos = [producto] if producto else []
     else:
         lista_productos = producto_dao.consultar_productos()
+        # Fase 7: Reportar explícitamente si hubo fallo de conexión con PostgreSQL
+        if lista_productos is None:
+            flash("Error al conectar con la base de datos para consultar los productos.", "danger")
+            lista_productos = []
 
     return render_template(
         "productos.html",
@@ -250,4 +258,5 @@ def logout():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    modo_debug = os.environ.get("FLASK_DEBUG", "False").lower() == "true"
+    app.run(debug=modo_debug)
