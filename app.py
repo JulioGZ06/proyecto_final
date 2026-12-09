@@ -62,11 +62,13 @@ def inicio():
 
 
 @app.route("/servicios")
+@login_required
 def servicios():
     return render_template("servicios.html")
 
 
 @app.route("/contacto")
+@login_required
 def contacto():
     return render_template("contactos.html")
 
@@ -82,6 +84,7 @@ def login():
         if resultado:
             session["nickname"] = resultado["nickname"]
             session["nombre"] = resultado["nombre"]
+            flash(f"Bienvenido, {resultado['nombre']}.", "bienvenida")
             return redirect(url_for("productos"))
         else:
             return render_template(

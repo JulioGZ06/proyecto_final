@@ -34,17 +34,6 @@
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
-            <script>
-                setTimeout(function () {
-                    var mensaje = document.getElementById("mensaje-login");
-                    if (mensaje) {
-                        mensaje.classList.remove("show");
-                        setTimeout(function () {
-                            mensaje.remove();
-                        }, 150);
-                    }
-                }, 5000);
-            </script>
         {% endif %}
 
         <form method="POST" action="{{ url_for('login') }}">
