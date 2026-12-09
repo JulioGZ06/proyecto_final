@@ -2,25 +2,34 @@
 
 {% block titulo %}Contacto - Mi Empresa{% endblock %}
 
-{% block encabezado %}
-Contáctanos
-{% endblock %}
-
 {% block contenido %}
 
-<div class="card">
-    <div class="card-body">
-        <h5 class="card-title">Información de contacto</h5>
+<section class="section-intro">
+    <span class="eyebrow">HABLEMOS</span>
+    <h1 class="page-title">Estamos aquí para ayudarte</h1>
+    <p class="section-lead">
+        ¿Quieres conocer más sobre nuestros servicios? Nos encantará saber de ti.
+    </p>
+</section>
 
-        <p class="card-text">
-            Puedes comunicarte con nosotros para obtener más información
-            sobre nuestros servicios y productos.
-        </p>
-
+<section class="contact-layout">
+    <div class="contact-copy">
+        <h2>Conversemos sobre tu negocio.</h2>
         <p>
-            Correo: contacto@miempresa.com
+            Contáctanos para recibir más información sobre la administración
+            y el control de productos. Te responderemos lo antes posible.
         </p>
+        <a class="text-link" href="{{ url_for('servicios') }}">
+            Explorar nuestros servicios <span aria-hidden="true">&rarr;</span>
+        </a>
     </div>
-</div>
+
+    <div class="contact-card">
+        <span class="contact-icon" aria-hidden="true">@</span>
+        <span class="eyebrow">CORREO ELECTRÓNICO</span>
+        <a class="contact-email" href="mailto:JG_S.A_C.V@gmail.com">JG_S.A_C.V@gmail.com</a>
+        <p>Escríbenos cuando quieras; estamos para orientarte.</p>
+    </div>
+</section>
 
 {% endblock %}

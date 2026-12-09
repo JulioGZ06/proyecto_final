@@ -3,19 +3,69 @@
 
 {% block titulo %}Servicios - Mi Empresa{% endblock %}
 
-{% block encabezado %}
-Nuestros Servicios
-{% endblock %}
-
 {% block contenido %}
 
-<div class="card">
-    <div class="card-body">
-        <h5 class="card-title">Servicios de nuestra empresa</h5>
-        <p class="card-text">
-            Ofrecemos servicios de administración y control de productos.
-        </p>
+<section class="section-intro">
+    <span class="eyebrow">LO QUE HACEMOS</span>
+    <h1 class="page-title">Nuestros servicios</h1>
+    <p class="section-lead">
+        Herramientas prácticas para ayudarte a mantener tu inventario organizado y tu operación bajo control.
+    </p>
+</section>
+
+<section class="row service-grid" aria-label="Servicios disponibles">
+    <div class="col-md-4 mb-4">
+        <article class="feature-card h-100">
+            <span class="feature-number">01</span>
+            <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m12 3 9 5-9 5-9-5 9-5Z"></path>
+                    <path d="m3 12 9 5 9-5"></path>
+                    <path d="m3 16 9 5 9-5"></path>
+                </svg>
+            </div>
+            <h2>Administración clara</h2>
+            <p>Consulta y organiza la información de tus productos desde una plataforma sencilla.</p>
+        </article>
     </div>
-</div>
+    <div class="col-md-4 mb-4">
+        <article class="feature-card h-100">
+            <span class="feature-number">02</span>
+            <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19V5"></path>
+                    <path d="M4 19h17"></path>
+                    <path d="M8 16v-4"></path>
+                    <path d="M13 16V8"></path>
+                    <path d="M18 16v-7"></path>
+                </svg>
+            </div>
+            <h2>Control de inventario</h2>
+            <p>Revisa existencias, unidades y precios para tener tus datos siempre a la mano.</p>
+        </article>
+    </div>
+    <div class="col-md-4 mb-4">
+        <article class="feature-card h-100">
+            <span class="feature-number">03</span>
+            <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="m8 12 2.5 2.5L16 9"></path>
+                </svg>
+            </div>
+            <h2>Gestión eficiente</h2>
+            <p>Agrega, actualiza y busca productos con un flujo de trabajo directo y ordenado.</p>
+        </article>
+    </div>
+</section>
+
+<section class="callout-panel">
+    <div>
+        <span class="eyebrow">¿TIENES ALGUNA DUDA?</span>
+        <h2>Estamos para ayudarte.</h2>
+        <p>Escríbenos y te contamos cómo aprovechar nuestros servicios.</p>
+    </div>
+    <a class="btn btn-primary" href="{{ url_for('contacto') }}">Contactar</a>
+</section>
 
 {% endblock %}

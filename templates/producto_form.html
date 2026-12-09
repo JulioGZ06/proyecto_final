@@ -2,7 +2,12 @@
 
 {% block titulo %}{{ titulo or 'Nuevo Producto' }} - Mi Empresa{% endblock %}
 
-{% block encabezado %}{{ titulo or 'Nuevo Producto' }}{% endblock %}
+{% block encabezado %}
+<section class="section-intro compact-intro">
+    <span class="eyebrow">INVENTARIO</span>
+    <h1 class="page-title">{{ titulo or 'Nuevo Producto' }}</h1>
+</section>
+{% endblock %}
 
 {% block contenido %}
 <div class="row justify-content-center">

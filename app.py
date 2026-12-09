@@ -61,6 +61,16 @@ def inicio():
     return redirect(url_for("login"))
 
 
+@app.route("/servicios")
+def servicios():
+    return render_template("servicios.html")
+
+
+@app.route("/contacto")
+def contacto():
+    return render_template("contactos.html")
+
+
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
@@ -72,11 +82,12 @@ def login():
         if resultado:
             session["nickname"] = resultado["nickname"]
             session["nombre"] = resultado["nombre"]
-            flash(f"Bienvenido, {resultado['nombre']}.", "success")
             return redirect(url_for("productos"))
         else:
-            flash("Usuario o contraseña incorrectos.", "danger")
-            return render_template("login.html")
+            return render_template(
+                "login.html",
+                mensaje="Usuario o contraseña incorrectos."
+            )
 
     return render_template("login.html")
 

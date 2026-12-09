@@ -2,44 +2,49 @@
 
 {% block titulo %}Productos - Mi Empresa{% endblock %}
 
-{% block encabezado %}Nuestros Productos{% endblock %}
-
 {% block contenido %}
-<div class="card shadow-sm">
-    <div class="card-body">
+<section class="section-intro compact-intro">
+    <span class="eyebrow">INVENTARIO</span>
+    <h1 class="page-title">Nuestros productos</h1>
+    <p class="section-lead">Administra y consulta los artículos de tu negocio.</p>
+</section>
 
-        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
-            <h5 class="card-title mb-2 mb-md-0">Listado de productos</h5>
-
-            <div class="d-flex flex-wrap align-items-center">
-                <!-- Buscador por clave -->
-                <form method="GET" action="{{ url_for('productos') }}" class="form-inline mr-2 mb-2 mb-sm-0">
-                    <div class="input-group input-group-sm">
-                        <input type="text"
-                               name="clave"
-                               maxlength="6"
-                               class="form-control"
-                               placeholder="Buscar clave..."
-                               value="{{ clave_buscada or '' }}">
-                        <div class="input-group-append">
-                            <button class="btn btn-outline-primary" type="submit">Buscar</button>
-                            {% if clave_buscada %}
-                                <a href="{{ url_for('productos') }}" class="btn btn-outline-secondary">Limpiar</a>
-                            {% endif %}
-                        </div>
-                    </div>
-                </form>
-
-                <a href="{{ url_for('nuevo_producto') }}" class="btn btn-success btn-sm">
-                    Nuevo producto
-                </a>
-            </div>
+<section class="data-card">
+    <div class="data-card-header">
+        <div>
+            <h2>Listado de productos</h2>
+            <p>Busca, revisa o actualiza los registros de inventario.</p>
         </div>
 
-        {% if productos %}
-        <div class="table-responsive">
-            <table class="table table-bordered table-striped table-hover">
-                <thead class="thead-dark">
+        <div class="inventory-actions">
+            <form method="GET" action="{{ url_for('productos') }}" class="form-inline inventory-search">
+                <div class="input-group">
+                    <input type="text"
+                           name="clave"
+                           maxlength="6"
+                           class="form-control"
+                           aria-label="Buscar producto por clave"
+                           placeholder="Buscar por clave"
+                           value="{{ clave_buscada or '' }}">
+                    <div class="input-group-append">
+                        <button class="btn btn-outline-primary" type="submit">Buscar</button>
+                        {% if clave_buscada %}
+                            <a href="{{ url_for('productos') }}" class="btn btn-outline-secondary">Limpiar</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </form>
+
+            <a href="{{ url_for('nuevo_producto') }}" class="btn btn-primary">
+                <span aria-hidden="true">+</span> Nuevo producto
+            </a>
+        </div>
+    </div>
+
+    {% if productos %}
+    <div class="table-responsive">
+        <table class="table inventory-table">
+            <thead>
                     <tr>
                         <th>Clave</th>
                         <th>Descripción</th>
@@ -48,11 +53,11 @@
                         <th>Existencia</th>
                         <th class="text-center">Acciones</th>
                     </tr>
-                </thead>
-                <tbody>
+            </thead>
+            <tbody>
                     {% for producto in productos %}
                     <tr>
-                        <td>{{ producto.clave }}</td>
+                        <td><span class="product-code">{{ producto.clave }}</span></td>
                         <td>{{ producto.descripcion }}</td>
                         <td>{{ producto.unidad }}</td>
                         <td>
@@ -65,7 +70,7 @@
                         <td>{{ producto.existencia }}</td>
                         <td class="text-center">
                             <a href="{{ url_for('editar_producto', clave=producto.clave) }}"
-                               class="btn btn-warning btn-sm">
+                               class="btn btn-outline-primary btn-sm">
                                 Editar
                             </a>
 
@@ -100,16 +105,22 @@
                             </div>
                         </td>
                     </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
-        {% else %}
-        <div class="alert alert-info mb-0">
-            No se encontraron productos registrados.
-        </div>
-        {% endif %}
-
+            {% endfor %}
+            </tbody>
+        </table>
     </div>
-</div>
+    {% else %}
+        <div class="empty-state">
+            <span class="empty-state-icon" aria-hidden="true">+</span>
+            <h3>No hay productos para mostrar</h3>
+            <p>
+                {% if clave_buscada %}
+                    No encontramos productos con la clave "{{ clave_buscada }}".
+                {% else %}
+                    Agrega tu primer producto para comenzar a organizar el inventario.
+                {% endif %}
+            </p>
+        </div>
+    {% endif %}
+</section>
 {% endblock %}

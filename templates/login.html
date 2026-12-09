@@ -5,55 +5,76 @@
 
 {% block content %}
 
-<div class="container mt-5">
-    <div class="row justify-content-center">
-        <div class="col-md-5">
-
-            <div class="card shadow">
-
-                <div class="card-header text-center">
-                    <h3>Iniciar sesión</h3>
-                </div>
-
-                <div class="card-body">
-
-                    {% if mensaje %}
-                        <div class="alert alert-danger">
-                            {{ mensaje }}
-                        </div>
-                    {% endif %}
-
-                    <form method="POST" action="/login">
-
-                        <div class="form-group">
-                            <label>Usuario:</label>
-                            <input type="text"
-                                   name="nickname"
-                                   class="form-control"
-                                   placeholder="Ingresa tu usuario"
-                                   required>
-                        </div>
-
-                        <div class="form-group">
-                            <label>Contraseña:</label>
-                            <input type="password"
-                                   name="password"
-                                   class="form-control"
-                                   placeholder="Ingresa tu contraseña"
-                                   required>
-                        </div>
-
-                        <button type="submit" class="btn btn-primary btn-block">
-                            Entrar
-                        </button>
-
-                    </form>
-
-                </div>
-            </div>
-
+<section class="login-layout">
+    <div class="login-aside">
+        <span class="eyebrow">GESTIÓN SIMPLE, CONTROL TOTAL</span>
+        <h1>Tu negocio, mejor organizado.</h1>
+        <p>Administra tus productos y mantén el control de tu inventario desde un solo lugar.</p>
+        <div class="login-decoration" aria-hidden="true">
+            <span class="decoration-card decoration-card-back"></span>
+            <span class="decoration-card decoration-card-front">
+                <span class="decoration-line"></span>
+                <span class="decoration-line short"></span>
+                <span class="decoration-bars"><i></i><i></i><i></i><i></i><i></i></span>
+            </span>
         </div>
     </div>
-</div>
+
+    <div class="login-form-panel">
+        <div class="login-form-heading">
+            <span class="eyebrow">BIENVENIDO DE NUEVO</span>
+            <h2>Iniciar sesión</h2>
+            <p>Ingresa tus datos para continuar.</p>
+        </div>
+
+        {% if mensaje %}
+            <div id="mensaje-login" class="alert alert-danger alert-dismissible fade show" role="alert">
+                {{ mensaje }}
+                <button type="button" class="close" data-dismiss="alert" aria-label="Cerrar">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <script>
+                setTimeout(function () {
+                    var mensaje = document.getElementById("mensaje-login");
+                    if (mensaje) {
+                        mensaje.classList.remove("show");
+                        setTimeout(function () {
+                            mensaje.remove();
+                        }, 150);
+                    }
+                }, 5000);
+            </script>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('login') }}">
+            <div class="form-group">
+                <label for="nickname">Usuario</label>
+                <input type="text"
+                       id="nickname"
+                       name="nickname"
+                       class="form-control"
+                       placeholder="Ingresa tu usuario"
+                       autocomplete="username"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Contraseña</label>
+                <input type="password"
+                       id="password"
+                       name="password"
+                       class="form-control"
+                       placeholder="Ingresa tu contraseña"
+                       autocomplete="current-password"
+                       required>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block login-submit">
+                Entrar a mi cuenta
+            </button>
+        </form>
+    </div>
+</section>
 
 {% endblock %}
